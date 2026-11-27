@@ -1052,3 +1052,11 @@ main > .section.section-legal {
     }
 
 }
+
+/* Horizontales Verschieben auf dem Handy verhindern: nur vertikal scrollen.
+   "clip" erzeugt keinen Scroll-Container, deshalb bleiben sticky-Sektionen intakt. */
+html,
+body,
+main {
+    overflow-x: clip;
+}
