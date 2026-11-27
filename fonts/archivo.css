@@ -1,0 +1,29 @@
+/* Archivo (SIL Open Font License 1.1), lokal gehostet. Kein Abruf von Google-Servern. */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./archivo-latin-400-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./archivo-latin-500-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./archivo-latin-600-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./archivo-latin-700-normal.woff2) format('woff2');
+}

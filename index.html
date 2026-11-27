@@ -1,208 +1,212 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jona Glomb - Media Design</title>
+    <title>Jona Glomb – Media Design | Design und Medienproduktion</title>
+    <meta name="description" content="Freiberufliches Design und Medienproduktion von Jona Glomb: Gestaltung, Drohnen- und Videoproduktion sowie Postproduktion aus einer Hand.">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="fonts/archivo.css">
 
-    <link rel="stylesheet" href="templatemo-parallax-starter.css">
-<link href="images/favicon.png" rel="icon">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="images/favicon-dark-64.png" type="image/png" sizes="64x64" media="(prefers-color-scheme: light)">
+    <link rel="icon" href="images/favicon-light-64.png" type="image/png" sizes="64x64" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 
-    <!-- Navigation -->
-    <nav id="templatemo-nav">
-        <div class="nav-container">
-            <a href="#home" class="nav-logo">Jona Glomb - Media Design</a>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home" class="active">HOME</a></li>
-                <li><a href="#about">ÜBER MICH</a></li>
-                <li><a href="#services">SERVICE</a></li>
-                <li><a href="#contact">KONTAKT</a></li>
-                <li><a href="#gallery">IMPRESSUM</a></li>
-            </ul>
+    <a class="skip-link" href="#leistungen">Zum Inhalt springen</a>
+
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+            <nav class="site-nav" id="siteNav" aria-label="Hauptnavigation">
+                <a href="#top" class="brand" aria-label="Jona Glomb – Media Design, Startseite">
+                    <img src="images/logo-dark.svg" alt="" width="24" height="24">
+                </a>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#leistungen">Leistungen</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#ueber-mich">Über mich</a></li>
+                    <li class="nav-mobile-cta"><a href="#kontakt">Projekt anfragen</a></li>
+                </ul>
+
+                <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Navigation öffnen">
+                    <span></span><span></span><span></span>
+                </button>
+            </nav>
+
+            <a href="#kontakt" class="btn btn-primary header-cta">Projekt anfragen</a>
         </div>
-    </nav>
+    </header>
 
-    <!-- Section 1: Home / Hero -->
-    <section id="home" class="parallax-section">
-        <div class="parallax-bg" data-speed="0.5" style="background-image: url('images/parallax-bg-01.jpg')"></div>
-        <div class="parallax-overlay"></div>
-        <div class="section-content">
-            <h1 class="section-title hero-title">HI, ICH BIN JONA</h1>
-            <p class="section-subtitle caps">Digital Media Student und Freelance Designer</p>
-            <a href="#about" class="btn-scroll">ERFAHRE MEHR </a>
-        </div>
-    </section>
+    <main id="top">
 
-    <!-- Section 2: About -->
-    <section id="about" class="parallax-section">
-        <div class="parallax-bg" data-speed="0.45" style="background-image: url('images/parallax-bg-02.png')"></div>
-        <div class="parallax-overlay"></div>
-        <div class="section-content">
-            <h2 class="section-title">ÜBER MICH</h2>
-            <div class="about-cols">
-                <div class="about-col">
+        <!-- Hero -->
+        <section class="hero" data-tone="light" aria-labelledby="hero-title">
+            <div class="topo-layer" aria-hidden="true"><canvas class="topo" data-topo></canvas></div>
+            <div class="container hero-inner">
+                <h1 id="hero-title">Jona Glomb <span class="hero-accent">Media Design</span></h1>
+            </div>
+        </section>
 
-                    <p>Ich studiere im sechsten Semester <a href="https://showcase.dm.hs-ulm.de/" type="link">Digital Media (B.A.)</a>, an der <a href="https://www.thu.de/" type="link">Technischen Hochschule Ulm</a>. Der Studiengang verbindet Gestaltung, Technologie und Medienproduktion und vermittelt sowohl kreative als auch technische Kompetenzen für die Entwicklung digitaler Medien. <br>
+        <!-- Leistungen -->
+        <section id="leistungen" class="section" data-tone="white" aria-labelledby="leistungen-title">
+            <div class="container">
+                <header class="section-head">
+                    <h2 id="leistungen-title">Leistungen</h2>
+                </header>
 
-Im Studium beschäftige ich mich unter anderem mit visueller Gestaltung, Fotografie, Motion Design, Interaction Design, User Experience Design und Webtechnologien. Dabei entstehen praxisorientierte Projekte in Bereichen wie Grafik- und Webdesign, Animation, Film- und Videoproduktion oder interaktive Anwendungen. 
-<br>Ein wichtiger Bestandteil des Studiums sind praktische Projekte, Workshops und ein Praxissemester, welches ich bei <a href="https://www.zeiss.com/" type="link">ZEISS</a> in Oberkochen absolviert habe. </p>
-                </div>
-                <div class="about-col">
-                 
-                     <p>Meine ersten Berührungspunkte mit Gestaltung hatte ich vor rund zehn Jahren an der <a href="https://heid-tech.de/" type="link">HEID TECH Heidenheim</a>, hier habe ich im Profilfach <em>Gestaltung und Medientechnik</em> grundlegende gestalterische Prinzipien kennengelernt. Seitdem begleitet mich das Interesse an Design und visueller Gestaltung.
-                    Auch privat hatte ich früh den Anspruch, Dinge zu gestalten und eigene Projekte umzusetzen. Über die Jahre habe ich mich intensiv mit Fotografie, Videografie und Drohnenaufnahmen beschäftigt und diese Interessen in verschiedenen kleineren Projekten praktisch umgesetzt.
-
-Berufliche Einblicke in die Designpraxis erhielt ich unter anderem als Designassistent bei <a href="https://www.juliarothprojects.com/" type="link">Julia Roth Projects GmbH</a>. Nach meinem Praktikum bei <a href="https://www.zeiss.com/" type="link">ZEISS</a> habe ich mich entschieden, meine gestalterischen Fähigkeiten auch freiberuflich anzubieten und eigene Projekte sowie Aufträge im Bereich Design und Medien umzusetzen.</p>
+                <div class="services">
+                    <article class="service">
+                        <h3>Grafik und Gestaltung</h3>
+                        <p>Layouts, Konzepte und Werbemittel für Print und Digital, von der Idee bis zur Umsetzung. Ich passe alles an Ihr Corporate Design oder das Design Ihres Unternehmens an.</p>
+                    </article>
+                    <article class="service">
+                        <h3>Drohnenaufnahmen</h3>
+                        <p>Luft- und Außenaufnahmen für Gelände, Gebäude, Veranstaltungen und Bauprojekte. Ich habe den EU-Kenntnisnachweis A1/A3, bin versichert und bei der Luftfahrtbehörde angemeldet.</p>
+                    </article>
+                    <article class="service">
+                        <h3>Videoproduktion</h3>
+                        <p>Konzept, Dreh und Aufnahme von Interviews, Abläufen und Produktionsumgebungen, auch direkt vor Ort beim Kunden.</p>
+                    </article>
+                    <article class="service">
+                        <h3>Postproduktion</h3>
+                        <p>Schnitt, Color Grading, Effekte, Untertitel und Ton. Ich bringe das Material in eine stimmige Form und passe Farben, Schriften und Grafiken an das Corporate Design Ihres Unternehmens an, damit der Film im Auftritt Ihrer Marke wirkt.</p>
+                    </article>
                 </div>
             </div>
-           
-        </div>
-    </section>
+        </section>
 
-    <!-- Section 3: Services -->
-    <section id="services" class="parallax-section">
-        <div class="parallax-bg" data-speed="0.55" style="background-image: url('images/parallax-bg-03.jpg')"></div>
-        <div class="parallax-overlay overlay-dark"></div>
-        <div class="section-content">
-            <h2 class="section-title">SERVICE</h2>
-            <p class="section-subtitle caps">DESIGN &middot; BILD &middot; GRAFIK</p>
-            <div class="services-grid">
-                <div class="service-item">
-                    <div class="service-icon">
-                        <img src="images/web-design.png" alt="DesignIcon" height="40px" style=" display: block;  margin-left: auto; margin-right: auto;">
-                    </div>
-                    <h3>DESIGN</h3>
-                    <p class="caps">
-                        Diverse kreative DESIGN- UND MEDIENPROJEKTE</p>
-                </div>
-                <div class="service-item">
-                    <div class="service-icon">
-                        <img src="images/film-stripe.png" alt="DesignIcon" height="40px" style=" display: block;  margin-left: auto; margin-right: auto;">
-                    </div>
-                    <h3>BILD</h3>
-                    <p class="caps">Foto, Video und Postproduktion <br> Am boden oder aus der luft</p>
-                </div>
-                <div class="service-item">
-                    <div class="service-icon">
-                        <img src="images/curve.png" alt="DesignIcon" height="40px" style=" display: block;  margin-left: auto; margin-right: auto;">
-                    </div>
-                    <h3>GRAFIK</h3>
-                    <p class="caps">Layouts, Konzepte, Kreativität
-                        <br>egal ob Print oder Digital
-                    </p>
+        <!-- Portfolio -->
+        <section id="portfolio" class="section" data-tone="dark" aria-labelledby="portfolio-title">
+            <div class="container">
+                <header class="section-head">
+                    <h2 id="portfolio-title">Ausgewählte Projekte</h2>
+                    <p>Auszüge aus Drohnen-, Video- und Fotoprojekten. Videos und Bilder folgen, sobald sie für das Web aufbereitet sind.</p>
+                </header>
+
+                <div class="portfolio-grid">
+                    <article class="project project-wide">
+                        <div class="project-media project-media-video">
+                            <video controls controlsList="nodownload" disablePictureInPicture disableRemotePlayback preload="none" playsinline poster="videos/imagefilm-poster.webp" aria-label="Imagefilm für das Zementwerk Mergelstetten">
+                                <source src="videos/imagefilm-zeiss.mp4" type="video/mp4">
+                                Ihr Browser kann dieses Video nicht abspielen.
+                            </video>
+                        </div>
+                        <div class="project-meta">
+                            <h3>Imagefilm</h3>
+                            <p>Ein Erklärvideo, welches zeigt, wie der ZEISS Spark-Sensor bei der Firma ELM Mergelstetten in die Anlage integriert wird und das recycelte Material überwacht. Das Recyclingmaterial wird zur Energiegewinnung für die Zementproduktion im Schwenk-Zementwerk Mergelstetten verwendet. Das Video ist für das Unternehmen ZEISS von mir produziert worden.</p>
+                            <p><a href="https://www.zeiss.de/spectroscopy/anwendungen-branchen/energie.html#accordionItem-881027128" target="_blank" rel="noopener">Mehr Infos bei ZEISS</a></p>
+                            <p class="project-tag">Video · Erklärvideo</p>
+                        </div>
+                    </article>
+
+                    <article class="project project-wide">
+                        <div class="project-media project-media-video">
+                            <video controls controlsList="nodownload" disablePictureInPicture disableRemotePlayback preload="none" playsinline poster="videos/ksv-ringer-poster.webp" src="videos/ksv-ringer.mp4" aria-label="Video vom Wettkampf des KSV Unterelchingen, Ringen"></video>
+                        </div>
+                        <div class="project-meta">
+                            <h3>KSV Unterelchingen, Ringen</h3>
+                            <p>Ich fotografiere und filme regelmäßig die Wettkämpfe des KSV Unterelchingen. Daraus erstelle ich Highlight-Zusammenschnitte, die direkt nach den Kämpfen gezeigt werden, und kurze Clips, die auf Social Media geteilt werden. Außerdem produziere ich die Einlaufvideos der Kämpfer mit Namenseinblendungen, die vor jedem Kampf gezeigt werden.</p>
+                            <p class="project-tag">Sport · Foto und Film · Ehrenamtlich</p>
+                        </div>
+                    </article>
+
+                    <article class="project project-split">
+                        <div class="project-media project-media-portrait project-media-video">
+                            <video controls controlsList="nodownload" disablePictureInPicture disableRemotePlayback preload="none" playsinline poster="videos/ergea-kaiserswerth-poster.webp" src="videos/ergea-kaiserswerth.mp4" aria-label="Hochformat-Video: Ankunft eines Orthovoltcontainers auf der Baustelle der Strahlentherapiepraxis Kaiserswerth"></video>
+                        </div>
+                        <div class="project-meta">
+                            <h3>Social Media Beiträge</h3>
+                            <p>Für ein Bauprojekt in Düsseldorf-Kaiserswerth habe ich ein Video für Social Media produziert. Es zeigt die Ankunft eines Orthovoltcontainers, der auf der Baustelle installiert werden soll.</p>
+                            <p>Das Projekt entstand an der Strahlentherapiepraxis in Kaiserswerth, die zum Ergea-Verbund gehört. Geleitet wird das Bauprojekt von Julia Roth Projects.</p>
+                            <p class="project-tag">Social Media · Video · Bauprojekt</p>
+                        </div>
+                    </article>
+
+                    <article class="project project-wide">
+                        <div class="project-media project-media-video">
+                            <video controls controlsList="nodownload" disablePictureInPicture disableRemotePlayback preload="none" playsinline poster="videos/immobilien-poster.webp" aria-label="Drohnenaufnahmen eines Immobilienobjekts">
+                                <source src="videos/immobilien.mp4" type="video/mp4">
+                                Ihr Browser kann dieses Video nicht abspielen.
+                            </video>
+                        </div>
+                        <div class="project-meta">
+                            <h3>Immobilien, Foto und Videografie</h3>
+                            <p>Ein Objekt wirkt auf Portalen oft erst mit den richtigen Bildern. Ich liefere Gebäude- und Drohnenaufnahmen, die Lage und Architektur wirkungsvoll darstellen.</p>
+                            <p class="project-tag">Drohne · Foto · Video</p>
+                        </div>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-  
+        <!-- Über mich -->
+        <section id="ueber-mich" class="section" data-tone="light" aria-labelledby="ueber-title">
+            <div class="topo-layer" aria-hidden="true"><canvas class="topo" data-topo></canvas></div>
+            <div class="container about-grid">
+                <h2 id="ueber-title">Über mich</h2>
+                <figure class="about-media">
+                    <picture>
+                        <source media="(max-width: 900px)" srcset="images/about-crop.webp">
+                        <img src="images/parallax-bg-01.webp" alt="Jona Glomb Media Design" width="1400" height="1219">
+                    </picture>
+                </figure>
+                <div class="about-body">
+                    <p>Ich studiere derzeit im Bachelorsemester Digital Media an der Technischen Hochschule Ulm. Der Studiengang vermittelt verschiedene Bereiche von Gestaltung, Kommunikation und Konzeption. Dadurch betrachte ich Design als ganzheitliches Konzept.</p>
+                    <p>Mein Interesse an Gestaltung begann nicht erst im Studium. Schon das Abitur habe ich mit dem Profil Gestaltung und Medientechnik abgeschlossen. Seit über zehn Jahren beschäftige ich mich mit diesem Feld und habe mir dabei immer neue Kenntnisse angeeignet, wie zum Beispiel Webdesign, User Interfaces, UX-Design, Drohnen-, Foto- und Videografie etc.</p>
+                    <p>Ich biete freiberuflich Leistungen im Bereich Design und Medienproduktion an. Vom ersten Entwurf bis zum fertigen Produkt begleite ich Projekte aus einer Hand.</p>
+                </div>
+            </div>
+        </section>
 
-    <!-- Section 5: Contact -->
-    <section id="contact" class="parallax-section">
-        <div class="parallax-bg" data-speed="0.5" style="background-image: url('images/parallax-bg-05.jpg')"></div>
-        <div class="parallax-overlay overlay-medium"></div>
-        <div class="section-content">
-            <h2 class="section-title">KONTAKT</h2>
-            <p class="section-subtitle caps">LASS UNS GEMEINSAM NEUES SCHAFFEN</p>
-            <div class="contact-form-wrap">
-                
+        <!-- Kontakt -->
+        <section id="kontakt" class="section section-static" data-tone="mint" aria-labelledby="kontakt-title">
+            <div class="container contact-grid">
+                <div>
+                    <h2 id="kontakt-title">Kontakt</h2>
+                    <p class="contact-lead">Erzählen Sie mir von Ihrem Projekt. Ich melde mich mit einer Rückmeldung zu Umfang und Ablauf.</p>
+                    <p class="contact-mail">Oder schreiben Sie direkt an <a href="mailto:jonaglomb.mediadesign@gmail.com">jonaglomb.mediadesign@gmail.com</a></p>
+                </div>
+
                 <form action="https://api.web3forms.com/submit" method="POST" class="contact-form">
+                    <input type="hidden" name="access_key" value="d7390e8f-a950-43eb-b94d-a27d74255ec8">
+                    <input type="hidden" name="subject" value="Neue Projektanfrage über jonaglomb.com">
 
-    <input type="hidden" name="access_key" value="d7390e8f-a950-43eb-b94d-a27d74255ec8" id="contactForm" class="contact-form">
+                    <div class="field">
+                        <label for="name">Ihr Name</label>
+                        <input type="text" id="name" name="name" autocomplete="name" required>
+                    </div>
 
-    <div class="form-row">
-        <input type="text" name="name" placeholder="Dein Name" required>
-        <input type="email" name="email" placeholder="Deine E-mail" required>
-    </div>
+                    <div class="field">
+                        <label for="email">Ihre E-Mail-Adresse</label>
+                        <input type="email" id="email" name="email" autocomplete="email" required>
+                    </div>
 
-    <textarea name="message" placeholder="Deine Nachricht" rows="5" required></textarea>
+                    <div class="field">
+                        <label for="message">Ihre Nachricht</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
 
-    <button type="submit" class="btn-submit">SENDEN</button>
+                    <label class="consent">
+                        <input type="checkbox" name="datenschutz" required>
+                        <span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage zu.</span>
+                    </label>
 
-</form>
+                    <button type="submit" class="btn btn-primary">Anfrage senden</button>
+                </form>
             </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© 2026 Jona Glomb – Media Design · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
         </div>
-    </section>
-
-
-  <!-- Section 4: Gallery -->
-    <section id="gallery" class="parallax-section">
-        <div class="parallax-bg" data-speed="0.5" ></div>
-        <div style=" position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 1);
-    z-index: 1;"></div>
-        <div class="section-content">
-            <h2 class="section-title">IMPRESSUM</h2>
-            <div class="content-block">
-                <p><strong>Angaben gemäß § 5 TMG</strong></p>
-
-  <p>
-    <strong>Name:</strong><br>
-    Jona David Glomb
-  </p>
-
-  <p>
-    <strong>Anschrift:</strong><br>
-   Hauptstraße 57  <br>
-    89547 Gerstetten<br>
-    Deutschland
-  </p>
-
-  <p>
-    <strong>Kontakt:</strong><br>
-    E-Mail: jonaglomb.mediadesign@gmail.com
-  </p>
-
-  <p>
-    <strong>Tätigkeit:</strong><br>
-    Freiberufliche Tätigkeit im Bereich Design, digitale Medien und visuelle Gestaltung.
-  </p>
-
-  <p>
-    <strong>Umsatzsteuer-Identifikationsnummer gemäß §27 a Umsatzsteuergesetz:</strong><br>
-    DE459468630
-  </p>
-
- 
-  <h3>Haftung für Inhalte</h3>
-  <p>
-    Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit 
-    und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen.
-  </p>
-
-  <h3>Haftung für Links</h3>
-  <p>
-    Unsere Website enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. 
-    Für diese fremden Inhalte übernehmen wir keine Gewähr.
-  </p>
-
-  <h3>Urheberrecht</h3>
-  <p>
-    Die durch den Seitenbetreiber erstellten Inhalte und Werke auf dieser Website unterliegen dem deutschen Urheberrecht.
-  </p>
-
-                
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer id="templatemo-footer">
-        <p>Copyright &copy; 2026 Jona Glomb - Media Design</p>
     </footer>
-    <script src="templatemo-parallax-script.js"></script>
+
+    <script src="topo.js" defer></script>
+    <script src="script.js" defer></script>
 </body>
 </html>
