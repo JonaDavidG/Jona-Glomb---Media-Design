@@ -72,10 +72,21 @@
         expandEls = Array.prototype.slice.call(document.querySelectorAll('.about-media, .project-media'));
     }
 
-    function updateReveal(section, vh) {
+    // Messwerte werden vorab gesammelt (nur Lesen), danach geschrieben (nur Schreiben).
+    // So erzwingt der Browser pro Frame nur ein Layout statt eines pro Abschnitt.
+    var radii = [];
+    var headerH = 0;
+    var lastTop = [];
+    function measure() {
+        headerH = header.offsetHeight;
+        radii = sections.map(function (section) {
+            return parseFloat(getComputedStyle(section).borderTopLeftRadius) || 0;
+        });
+    }
+
+    function updateReveal(section, top, vh) {
         var r = section._reveal;
         if (!r) return;
-        var top = section.getBoundingClientRect().top;
         var p = reduceMotion ? 1 : clamp((vh * 0.9 - top) / (vh * 0.6), 0, 1);
         var n = r.words.length;
         r.words.forEach(function (word, i) {
@@ -86,10 +97,9 @@
     }
 
     // Bilder öffnen sich beim Scrollen von innen nach außen
-    function updateExpand(vh) {
-        expandEls.forEach(function (el) {
-            var top = el.getBoundingClientRect().top;
-            var p = clamp((vh * 0.95 - top) / (vh * 0.7), 0, 1);
+    function updateExpand(tops, vh) {
+        expandEls.forEach(function (el, i) {
+            var p = clamp((vh * 0.95 - tops[i]) / (vh * 0.7), 0, 1);
             var inset = ((1 - p) * 12).toFixed(2);
             el.style.clipPath = 'inset(' + inset + '% round 28px)';
             var img = el.querySelector('img');
@@ -102,7 +112,14 @@
     function update() {
         var y = window.scrollY;
         var vh = window.innerHeight;
-        var headerH = header.offsetHeight;
+
+        // Lesen: alle Positionen auf einmal
+        var tops = sections.map(function (section) {
+            return section.getBoundingClientRect().top;
+        });
+        var expTops = expandEls.map(function (el) {
+            return el.getBoundingClientRect().top;
+        });
 
         // Leiste: verschwindet beim Abwärtsscrollen, erscheint beim Hochscrollen
         if (y > lastY + 4 && y > headerH * 2) {
@@ -115,10 +132,9 @@
         // Abschnitt unter der Leiste bestimmt die Farbe der Leiste
         var under = null;
         var current = null;
-        sections.forEach(function (section) {
-            var top = section.getBoundingClientRect().top;
-            if (top <= headerH / 2) under = section;
-            if (top <= vh * 0.3) current = section;
+        sections.forEach(function (section, i) {
+            if (tops[i] <= headerH / 2) under = section;
+            if (tops[i] <= vh * 0.3) current = section;
         });
         header.classList.toggle('on-dark', !!under && under.getAttribute('data-tone') === 'dark');
 
@@ -127,40 +143,41 @@
             link.classList.toggle('is-current', !!current && target === current);
         });
 
-        // Tiefe: Jeder Abschnitt schrumpft und rückt nach hinten, sobald der nächste darüberschiebt
+        // Schreiben: Tiefe und Überlappung je Abschnitt
         sections.forEach(function (section, i) {
-            updateReveal(section, vh);
+            updateReveal(section, tops[i], vh);
 
             // Kontakt und Impressum bleiben statisch: kein Halten, kein Parallax
             if (section.classList.contains('section-static')) return;
 
             // Lange Abschnitte scrollen normal, bis ihr Ende die Unterkante erreicht; kurze bleiben stehen
             // Kurze Abschnitte halten erst an, wenn ihre runde Oberkante komplett oben verschwunden ist
-            var radius = parseFloat(getComputedStyle(section).borderTopLeftRadius) || 0;
-            section.style.top = Math.min(-radius, vh - section.offsetHeight) + 'px';
+            var topValue = Math.min(-radii[i], vh - section.offsetHeight) + 'px';
+            if (section.style.top !== topValue) section.style.top = topValue;
 
             // Tiefe: Der Abschnitt wird kleiner und rückt nach hinten, während der nächste darüberschiebt
             var t = 0;
-            var next = sections[i + 1];
-            if (next && !reduceMotion) {
-                t = clamp(1 - next.getBoundingClientRect().top / vh, 0, 1);
+            if (sections[i + 1] && !reduceMotion) {
+                t = clamp(1 - tops[i + 1] / vh, 0, 1);
             }
             // Nur der Inhalt wird kleiner, der Hintergrund bleibt in voller Breite stehen
             var inner = section.querySelector(':scope > .container');
             if (inner) {
-                inner.style.transform = 'translate3d(0, 0, ' + (t * -220).toFixed(1) + 'px) scale(' + (1 - t * 0.08).toFixed(4) + ')';
+                var transform = 'translate3d(0, 0, ' + (t * -220).toFixed(1) + 'px) scale(' + (1 - t * 0.08).toFixed(4) + ')';
+                if (inner.style.transform !== transform) inner.style.transform = transform;
             }
         });
 
         if (!reduceMotion) {
-            updateExpand(vh);
+            updateExpand(expTops, vh);
 
             // Hero-Text fliegt beim Scrollen nach rechts aus dem Bild
             // Während des Intros steuert styles.css den Titel (gleitet nach dem Intro von links ins Bild)
             if (heroTitle && !document.documentElement.classList.contains('intro-pending')) {
                 heroTitle.style.transform = 'translate3d(' + (y * 1.6).toFixed(1) + 'px, 0, 0)';
                 heroTitle.style.opacity = clamp(1 - y / (vh * 0.6), 0, 1).toFixed(3);
-            }        }
+            }
+        }
 
         ticking = false;
     }
@@ -173,8 +190,9 @@
     }
 
     window.addEventListener('scroll', requestUpdate, { passive: true });
-    window.addEventListener('resize', requestUpdate);
+    window.addEventListener('resize', function () { measure(); requestUpdate(); });
     prepare();
+    measure();
     update();
 }());
 

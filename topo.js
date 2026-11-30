@@ -11,7 +11,10 @@
 (function () {
     'use strict';
 
-    var CELL = 10;             // Rastergröße in px
+    // Auf Handys grober Raster, eine Pixeldichte und 30 fps: spart Rechenzeit beim Scrollen
+    var isMobile = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+    var CELL = isMobile ? 14 : 10;   // Rastergröße in px
+    var FRAME_MS = isMobile ? 1000 / 30 : 0;
     var LEVELS = 16;           // Anzahl der Höhenlinien
     var LEVEL_MIN = -2.4;
     var LEVEL_MAX = 3.6;
@@ -21,7 +24,7 @@
     var MOUSE_STRENGTH = 1.1;
 
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 2);
     var lineColor = getComputedStyle(document.documentElement)
         .getPropertyValue('--topo-line').trim() || 'rgba(160, 188, 145, 0.9)';
 
@@ -169,12 +172,16 @@
         });
     }
 
+    var lastRender = 0;
     function frame(now) {
         var dt = Math.min((now - last) / 1000, 0.05);
         last = now;
         time += dt * SPEED;
         scrollCurrent += (scrollTarget - scrollCurrent) * 0.08;
-        renderAll(dt);
+        if (now - lastRender >= FRAME_MS) {
+            lastRender = now;
+            renderAll(dt);
+        }
         requestAnimationFrame(frame);
     }
 
