@@ -8,6 +8,8 @@
     var sections = Array.prototype.slice.call(document.querySelectorAll('main > section'));
     var heroTitle = document.querySelector('.hero h1');
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Handy und Touch: ohne Tiefen-Effekt, Titel bleibt stehen und verblasst nur
+    var touchView = window.matchMedia('(max-width: 900px), (pointer: coarse)');
 
     /* --- Menü auf kleinen Bildschirmen --- */
     function setMenu(open) {
@@ -157,13 +159,15 @@
 
             // Tiefe: Der Abschnitt wird kleiner und rückt nach hinten, während der nächste darüberschiebt
             var t = 0;
-            if (sections[i + 1] && !reduceMotion) {
+            if (sections[i + 1] && !reduceMotion && !touchView.matches) {
                 t = clamp(1 - tops[i + 1] / vh, 0, 1);
             }
             // Nur der Inhalt wird kleiner, der Hintergrund bleibt in voller Breite stehen
             var inner = section.querySelector(':scope > .container');
             if (inner) {
-                var transform = 'translate3d(0, 0, ' + (t * -220).toFixed(1) + 'px) scale(' + (1 - t * 0.08).toFixed(4) + ')';
+                var transform = touchView.matches || reduceMotion
+                    ? ''
+                    : 'translate3d(0, 0, ' + (t * -220).toFixed(1) + 'px) scale(' + (1 - t * 0.08).toFixed(4) + ')';
                 if (inner.style.transform !== transform) inner.style.transform = transform;
             }
         });
@@ -174,8 +178,14 @@
             // Hero-Text fliegt beim Scrollen nach rechts aus dem Bild
             // Während des Intros steuert styles.css den Titel (gleitet nach dem Intro von links ins Bild)
             if (heroTitle && !document.documentElement.classList.contains('intro-pending')) {
-                heroTitle.style.transform = 'translate3d(' + (y * 1.6).toFixed(1) + 'px, 0, 0)';
-                heroTitle.style.opacity = clamp(1 - y / (vh * 0.6), 0, 1).toFixed(3);
+                if (touchView.matches) {
+                    // Handy: Titel bleibt stehen und verblasst nur
+                    if (heroTitle.style.transform) heroTitle.style.transform = '';
+                    heroTitle.style.opacity = clamp(1 - y / (vh * 0.6), 0, 1).toFixed(3);
+                } else {
+                    heroTitle.style.transform = 'translate3d(' + (y * 1.6).toFixed(1) + 'px, 0, 0)';
+                    heroTitle.style.opacity = clamp(1 - y / (vh * 0.6), 0, 1).toFixed(3);
+                }
             }
         }
 

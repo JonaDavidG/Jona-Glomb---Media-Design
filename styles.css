@@ -1148,3 +1148,12 @@ main > .section {
 .site-header {
     transition: transform 0.3s ease-out, color var(--ease), opacity 0.4s ease;
 }
+
+/* Handy und Touch: keine Dauer-Ebenen für Abschnitte und Titel (Ruckeln beim Scrollen vermeiden) */
+@media (max-width: 900px), (pointer: coarse) {
+    main > .section > .container,
+    .hero > .container,
+    main > .section {
+        will-change: auto;
+    }
+}
