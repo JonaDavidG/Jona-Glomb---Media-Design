@@ -19,7 +19,8 @@
     var LEVEL_MIN = -2.4;
     var LEVEL_MAX = 3.6;
     var SPEED = 0.12;          // Leerlauf-Geschwindigkeit
-    var SCROLL_FACTOR = 0.0009;
+    // Auf dem Handy folgt das Feld nicht dem Scrollen: kein Neuzeichnen, nur weil gescrollt wird
+    var SCROLL_FACTOR = isMobile ? 0 : 0.0009;
     var MOUSE_RADIUS = 110;    // px
     var MOUSE_STRENGTH = 1.1;
 
@@ -67,8 +68,12 @@
     }
 
     Topo.prototype.resize = function () {
-        this.w = this.canvas.clientWidth;
-        this.h = this.canvas.clientHeight;
+        var w = this.canvas.clientWidth;
+        var h = this.canvas.clientHeight;
+        // iOS meldet beim Ein- und Ausfahren der Adressleiste resize, ohne dass sich der Canvas ändert
+        if (w === this.w && h === this.h && this.field) return;
+        this.w = w;
+        this.h = h;
         this.canvas.width = Math.round(this.w * dpr);
         this.canvas.height = Math.round(this.h * dpr);
         this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -168,17 +173,20 @@
 
     function renderAll(dt) {
         instances.forEach(function (inst) {
-            if (inst.visible) inst.render(time, dt, scrollCurrent);
+            if (inst.visible && inst.canvas.isConnected) inst.render(time, dt, scrollCurrent);
         });
     }
 
     var lastRender = 0;
+    var lastScrollAt = 0;
     function frame(now) {
         var dt = Math.min((now - last) / 1000, 0.05);
         last = now;
         time += dt * SPEED;
         scrollCurrent += (scrollTarget - scrollCurrent) * 0.08;
-        if (now - lastRender >= FRAME_MS) {
+        // Handy: während gescrollt wird, steht das Bild still, damit der Browser nur scrollt
+        var scrolling = isMobile && now - lastScrollAt < 250;
+        if (!scrolling && now - lastRender >= FRAME_MS) {
             lastRender = now;
             renderAll(dt);
         }
@@ -206,6 +214,7 @@
 
         window.addEventListener('scroll', function () {
             scrollTarget = window.scrollY;
+            lastScrollAt = performance.now();
             if (reduceMotion) renderAll(0);
         }, { passive: true });
 

@@ -396,11 +396,22 @@ main > .section.section-static {
     scroll-margin-top: -40px;
 }
 
+/* Kontakt schiebt sich nicht über „Über mich“, sondern schließt direkt und gerade darunter an.
+   „Über mich“ hält dafür nicht mehr fest (section-static im HTML). */
+#kontakt {
+    margin-top: 0;
+    border-radius: 0;
+    padding-top: var(--space-10);
+}
+
 /* Mehr Luft unter den Abschnitten, bevor der nächste darüberliegt */
 #leistungen,
-#ueber-mich,
 #kontakt {
     padding-bottom: calc(var(--space-10) + var(--r-sheet));
+}
+
+#ueber-mich {
+    padding-bottom: var(--space-10);
 }
 
 /* Mehr Luft unter den Projekten, damit das letzte Bild in die Bildschirmmitte kommt */
@@ -1149,11 +1160,40 @@ main > .section {
     transition: transform 0.3s ease-out, color var(--ease), opacity 0.4s ease;
 }
 
-/* Handy und Touch: keine Dauer-Ebenen für Abschnitte und Titel (Ruckeln beim Scrollen vermeiden) */
+/* --- Handy und Touch: eigenes Scroll-System ---
+   Kein position: sticky. Alle Abschnitte liegen normal im Fluss und überlappen sich nur
+   mit ihren runden Oberkanten (negativer margin-top aus dem Grundlayout bleibt).
+   Der Browser scrollt die Seite komplett selbst, es gibt keine festgehaltenen Ebenen,
+   die iOS Safari beim Scrollen nachpositionieren müsste. */
 @media (max-width: 900px), (pointer: coarse) {
+    .hero,
+    main > .section {
+        position: relative;
+        top: auto !important;
+    }
+
     main > .section > .container,
     .hero > .container,
     main > .section {
         will-change: auto;
     }
+
+    /* Einheitliche Abstände: Jeder Abschnitt endet mit derselben sichtbaren Luft (--space-8).
+       Der Zuschlag von --r-sheet liegt unter der runden Oberkante des nächsten Abschnitts.
+       Die Extra-Abstände vom Desktop (für das Halten der Sticky-Ebenen) entfallen hier. */
+    main > .section,
+    #leistungen,
+    #portfolio,
+    #ueber-mich,
+    #kontakt {
+        padding-bottom: calc(var(--space-8) + var(--r-sheet));
+    }
+
+    /* Kontakt direkt unter „Über mich“: Luft wie bei den anderen Abschnitten */
+    #kontakt { padding-top: var(--space-8); }
+    #ueber-mich { padding-bottom: var(--space-8); }
+
+    /* Spätere Abschnitte liegen über den früheren, damit die runden Ecken sauber überdecken */
+    .hero { z-index: 0; }
+    main > .section { z-index: 1; }
 }

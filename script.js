@@ -195,18 +195,8 @@
         });
     }
 
-    function update() {
-        var y = window.scrollY;
-        var vh = stableVh;
-
-        // Lesen: alle Positionen auf einmal
-        var tops = sections.map(function (section) {
-            return section.getBoundingClientRect().top;
-        });
-        var expTops = touchMode ? [] : expandEls.map(function (el) {
-            return el.getBoundingClientRect().top;
-        });
-
+    // Leiste und Navigation, gilt für Desktop und Handy. Liest nur Positionen, schreibt nur Klassen.
+    function updateChrome(y, vh, tops) {
         // Leiste: verschwindet beim Abwärtsscrollen, erscheint beim Hochscrollen
         if (y > lastY + 4 && y > headerH * 2) {
             header.classList.add('is-hidden');
@@ -228,10 +218,46 @@
             var target = document.getElementById(link.getAttribute('href').slice(1));
             link.classList.toggle('is-current', !!current && target === current);
         });
+    }
+
+    // Handy und Touch: eigenes Scroll-System.
+    // Die Abschnitte liegen normal im Fluss (kein position: sticky, siehe styles.css) und
+    // überlappen sich nur mit ihren runden Oberkanten. Beim Scrollen wird nichts positioniert
+    // und nichts animiert, der Browser scrollt die Seite vollständig selbst.
+    // Bild-Aufziehen und Wort-Einblendung laufen über setupTouchEffects (einmal ausgelöst).
+    function updateTouch() {
+        var y = window.scrollY;
+        var vh = stableVh;
+        var tops = sections.map(function (section) {
+            return section.getBoundingClientRect().top;
+        });
+        updateChrome(y, vh, tops);
+
+        // Titel blendet über eine CSS-Transition aus, geschrieben wird nur an der Schwelle
+        if (heroTitle && !reduceMotion && !document.documentElement.classList.contains('intro-pending')) {
+            var op = y > vh * 0.2 ? '0' : '1';
+            if (heroTitle.style.opacity !== op) heroTitle.style.opacity = op;
+        }
+    }
+
+    // Desktop: Sticky-Stapel mit Tiefen-Effekt
+    function updateDesktop() {
+        var y = window.scrollY;
+        var vh = stableVh;
+
+        // Lesen: alle Positionen auf einmal
+        var tops = sections.map(function (section) {
+            return section.getBoundingClientRect().top;
+        });
+        var expTops = expandEls.map(function (el) {
+            return el.getBoundingClientRect().top;
+        });
+
+        updateChrome(y, vh, tops);
 
         // Schreiben: Tiefe und Überlappung je Abschnitt
         sections.forEach(function (section, i) {
-            if (!touchMode) updateReveal(section, tops[i], vh);
+            updateReveal(section, tops[i], vh);
 
             // Kontakt und Impressum bleiben statisch: kein Halten, kein Parallax
             if (section.classList.contains('section-static')) return;
@@ -243,13 +269,13 @@
 
             // Tiefe: Der Abschnitt wird kleiner und rückt nach hinten, während der nächste darüberschiebt
             var t = 0;
-            if (sections[i + 1] && !reduceMotion && !touchView.matches) {
+            if (sections[i + 1] && !reduceMotion) {
                 t = clamp(1 - tops[i + 1] / vh, 0, 1);
             }
             // Nur der Inhalt wird kleiner, der Hintergrund bleibt in voller Breite stehen
             var inner = section.querySelector(':scope > .container');
             if (inner) {
-                var transform = touchView.matches || reduceMotion
+                var transform = reduceMotion
                     ? ''
                     : 'translate3d(0, 0, ' + (t * -220).toFixed(1) + 'px) scale(' + (1 - t * 0.08).toFixed(4) + ')';
                 if (inner.style.transform !== transform) inner.style.transform = transform;
@@ -257,25 +283,49 @@
         });
 
         if (!reduceMotion) {
-            if (!touchMode) updateExpand(expTops, vh);
+            updateExpand(expTops, vh);
 
             // Hero-Text fliegt beim Scrollen nach rechts aus dem Bild
             // Während des Intros steuert styles.css den Titel (gleitet nach dem Intro von links ins Bild)
             if (heroTitle && !document.documentElement.classList.contains('intro-pending')) {
-                if (touchMode) {
-                    // Handy: Titel bleibt stehen und blendet über eine CSS-Transition aus,
-                    // geschrieben wird nur beim Überschreiten der Schwelle
-                    var op = y > vh * 0.2 ? '0' : '1';
-                    if (heroTitle.style.transform) heroTitle.style.transform = '';
-                    if (heroTitle.style.opacity !== op) heroTitle.style.opacity = op;
-                } else {
-                    heroTitle.style.transform = 'translate3d(' + (y * 1.6).toFixed(1) + 'px, 0, 0)';
-                    heroTitle.style.opacity = clamp(1 - y / (vh * 0.6), 0, 1).toFixed(3);
-                }
+                heroTitle.style.transform = 'translate3d(' + (y * 1.6).toFixed(1) + 'px, 0, 0)';
+                heroTitle.style.opacity = clamp(1 - y / (vh * 0.6), 0, 1).toFixed(3);
             }
         }
+    }
 
+    function update() {
+        if (touchMode) {
+            updateTouch();
+        } else {
+            updateDesktop();
+        }
         ticking = false;
+    }
+
+    // Wechsel zwischen Desktop- und Handy-Ansicht (z. B. Fenster schmaler ziehen):
+    // inline gesetzte Werte des anderen Systems entfernen, damit nichts hängen bleibt
+    function onModeChange() {
+        var next = touchView.matches;
+        if (next === touchMode) return;
+        touchMode = next;
+        sections.forEach(function (section) {
+            section.style.top = '';
+            var inner = section.querySelector(':scope > .container');
+            if (inner) inner.style.transform = '';
+        });
+        if (heroTitle) heroTitle.style.transform = '';
+        expandEls.forEach(function (el) {
+            el.style.transition = '';
+            var img = el.querySelector('img');
+            if (img) img.style.transition = '';
+        });
+        sections.forEach(function (section) {
+            if (section._reveal) section._reveal.words.forEach(function (w) { w.style.transition = ''; });
+        });
+        if (touchMode) openAll();
+        measure();
+        requestUpdate();
     }
 
     function requestUpdate() {
@@ -287,6 +337,7 @@
 
     window.addEventListener('scroll', requestUpdate, { passive: true });
     window.addEventListener('resize', function () { refreshViewport(); measure(); requestUpdate(); });
+    if (touchView.addEventListener) touchView.addEventListener('change', onModeChange);
     prepare();
     measure();
     update();
