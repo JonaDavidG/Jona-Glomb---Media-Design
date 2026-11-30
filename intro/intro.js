@@ -15,6 +15,13 @@
     var MOVE_MS = 900;
     var finished = false;
 
+    // Kein Intro (Neuladen der Seite oder reduzierte Bewegung): Overlay sofort entfernen, nichts animieren
+    if (root.classList.contains('intro-skip') || !root.classList.contains('intro-pending')) {
+        if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay);
+        if (bg && bg.parentNode) bg.parentNode.removeChild(bg);
+        return;
+    }
+
     function reveal() {
         if (finished) return;
         finished = true;

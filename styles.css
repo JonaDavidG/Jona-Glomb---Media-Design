@@ -1067,6 +1067,12 @@ main {
 }
 
 /* --- Logo-Intro (intro/intro.js) --- */
+/* Ohne Intro (Neuladen der Seite, reduzierte Bewegung): Overlay und Hintergrund gar nicht zeigen */
+html.intro-skip .intro,
+html.intro-skip .intro-bg {
+    display: none;
+}
+
 .intro {
     position: fixed;
     inset: 0;

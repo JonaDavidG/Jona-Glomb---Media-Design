@@ -10,13 +10,23 @@
 
     <link rel="stylesheet" href="styles.css">
     <script>
-        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            document.documentElement.classList.add('intro-pending');
+        (function () {
+            var root = document.documentElement;
+            // Beim Neuladen der Seite (Refresh) kein Logo-Intro
+            var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+            var isReload = nav ? nav.type === 'reload'
+                : !!(window.performance && performance.navigation && performance.navigation.type === 1);
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (isReload || reduce) {
+                root.classList.add('intro-skip');
+                return;
+            }
+            root.classList.add('intro-pending');
             // Sicherheitsnetz: Inhalte bleiben nie dauerhaft verborgen
             setTimeout(function () {
-                document.documentElement.classList.remove('intro-pending');
+                root.classList.remove('intro-pending');
             }, 8000);
-        }
+        })();
     </script>
     <link rel="icon" href="favicon-v3.ico" sizes="any">
     <link rel="icon" type="image/svg+xml" href="images/favicon-v3.svg">
