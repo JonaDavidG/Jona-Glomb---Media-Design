@@ -156,7 +156,8 @@
             updateExpand(vh);
 
             // Hero-Text fliegt beim Scrollen nach rechts aus dem Bild
-            if (heroTitle) {
+            // Während des Intros steuert styles.css den Titel (gleitet nach dem Intro von links ins Bild)
+            if (heroTitle && !document.documentElement.classList.contains('intro-pending')) {
                 heroTitle.style.transform = 'translate3d(' + (y * 1.6).toFixed(1) + 'px, 0, 0)';
                 heroTitle.style.opacity = clamp(1 - y / (vh * 0.6), 0, 1).toFixed(3);
             }        }
