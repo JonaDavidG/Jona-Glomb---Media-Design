@@ -79,6 +79,21 @@
     var radii = [];
     var headerH = 0;
     var lastTop = [];
+
+    // Viewport-Höhe für die Sticky-Positionen. Auf dem Handy ändert sich innerHeight beim Scrollen,
+    // weil die Adressleiste ein- und ausfährt. Würde das in die Positionen einfließen, springen
+    // die Abschnitte bei jedem Frame um einige Pixel. Deshalb wird die Höhe auf Touch-Geräten
+    // nur bei einer Breitenänderung (Drehung) neu gelesen, nicht bei reinen Höhenänderungen.
+    var stableVh = window.innerHeight;
+    var stableW = window.innerWidth;
+    function refreshViewport() {
+        var w = window.innerWidth;
+        if (!touchView.matches || w !== stableW) {
+            stableVh = window.innerHeight;
+        }
+        stableW = w;
+    }
+
     function measure() {
         headerH = header.offsetHeight;
         radii = sections.map(function (section) {
@@ -113,7 +128,7 @@
 
     function update() {
         var y = window.scrollY;
-        var vh = window.innerHeight;
+        var vh = stableVh;
 
         // Lesen: alle Positionen auf einmal
         var tops = sections.map(function (section) {
@@ -200,7 +215,7 @@
     }
 
     window.addEventListener('scroll', requestUpdate, { passive: true });
-    window.addEventListener('resize', function () { measure(); requestUpdate(); });
+    window.addEventListener('resize', function () { refreshViewport(); measure(); requestUpdate(); });
     prepare();
     measure();
     update();
