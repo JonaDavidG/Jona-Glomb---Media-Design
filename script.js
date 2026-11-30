@@ -10,6 +10,7 @@
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Handy und Touch: ohne Tiefen-Effekt, Titel bleibt stehen und verblasst nur
     var touchView = window.matchMedia('(max-width: 900px), (pointer: coarse)');
+    var touchMode = touchView.matches;
 
     /* --- Menü auf kleinen Bildschirmen --- */
     function setMenu(open) {
@@ -72,6 +73,74 @@
         });
 
         expandEls = Array.prototype.slice.call(document.querySelectorAll('.about-media, .project-media'));
+
+        if (touchMode && !reduceMotion) setupTouchEffects();
+    }
+
+    // Handy und Touch: keine Style-Änderungen pro Scroll-Frame innerhalb der Sticky-Abschnitte.
+    // iOS Safari positioniert Sticky-Ebenen auf einem eigenen Thread. Jede Änderung, die der
+    // Hauptthread während des Scrollens schreibt (Deckkraft, clip-path, scale), schickt eine
+    // veraltete Position mit, die Abschnitte springen dann kurz ein paar Pixel und wieder zurück.
+    // Deshalb werden die Effekte hier nur einmal ausgelöst, die Bewegung übernimmt CSS-Transition.
+    var EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
+    function setupTouchEffects() {
+        expandEls.forEach(function (el) {
+            el.style.clipPath = 'inset(12% round 28px)';
+            el.style.transition = 'clip-path 1.1s ' + EASE;
+            var img = el.querySelector('img');
+            if (img) {
+                img.style.transform = 'scale(1.12)';
+                img.style.transition = 'transform 1.3s ' + EASE;
+            }
+        });
+
+        sections.forEach(function (section) {
+            if (!section._reveal) return;
+            section._reveal.words.forEach(function (word, i) {
+                word.style.opacity = '0.5';
+                word.style.transition = 'opacity 0.6s ease ' + (i * 0.12).toFixed(2) + 's';
+            });
+        });
+
+        if (!('IntersectionObserver' in window)) {
+            openAll();
+            return;
+        }
+
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                var el = entry.target;
+                io.unobserve(el);
+                if (el._reveal) {
+                    el._reveal.words.forEach(function (word) { word.style.opacity = '1'; });
+                } else {
+                    el.style.clipPath = 'inset(0% round 28px)';
+                    var img = el.querySelector('img');
+                    if (img) img.style.transform = 'scale(1)';
+                }
+            });
+        }, { rootMargin: '0px 0px -15% 0px' });
+
+        expandEls.forEach(function (el) { io.observe(el); });
+        // Beobachtet wird die Überschrift selbst, die Wörter hängen an ihrem Abschnitt
+        sections.forEach(function (section) {
+            if (!section._reveal) return;
+            var h2 = section.querySelector('h2');
+            h2._reveal = section._reveal;
+            io.observe(h2);
+        });
+    }
+
+    function openAll() {
+        expandEls.forEach(function (el) {
+            el.style.clipPath = 'inset(0% round 28px)';
+            var img = el.querySelector('img');
+            if (img) img.style.transform = 'scale(1)';
+        });
+        sections.forEach(function (section) {
+            if (section._reveal) section._reveal.words.forEach(function (w) { w.style.opacity = '1'; });
+        });
     }
 
     // Messwerte werden vorab gesammelt (nur Lesen), danach geschrieben (nur Schreiben).
@@ -134,7 +203,7 @@
         var tops = sections.map(function (section) {
             return section.getBoundingClientRect().top;
         });
-        var expTops = expandEls.map(function (el) {
+        var expTops = touchMode ? [] : expandEls.map(function (el) {
             return el.getBoundingClientRect().top;
         });
 
@@ -162,7 +231,7 @@
 
         // Schreiben: Tiefe und Überlappung je Abschnitt
         sections.forEach(function (section, i) {
-            updateReveal(section, tops[i], vh);
+            if (!touchMode) updateReveal(section, tops[i], vh);
 
             // Kontakt und Impressum bleiben statisch: kein Halten, kein Parallax
             if (section.classList.contains('section-static')) return;
@@ -188,15 +257,17 @@
         });
 
         if (!reduceMotion) {
-            updateExpand(expTops, vh);
+            if (!touchMode) updateExpand(expTops, vh);
 
             // Hero-Text fliegt beim Scrollen nach rechts aus dem Bild
             // Während des Intros steuert styles.css den Titel (gleitet nach dem Intro von links ins Bild)
             if (heroTitle && !document.documentElement.classList.contains('intro-pending')) {
-                if (touchView.matches) {
-                    // Handy: Titel bleibt stehen und verblasst nur
+                if (touchMode) {
+                    // Handy: Titel bleibt stehen und blendet über eine CSS-Transition aus,
+                    // geschrieben wird nur beim Überschreiten der Schwelle
+                    var op = y > vh * 0.2 ? '0' : '1';
                     if (heroTitle.style.transform) heroTitle.style.transform = '';
-                    heroTitle.style.opacity = clamp(1 - y / (vh * 0.6), 0, 1).toFixed(3);
+                    if (heroTitle.style.opacity !== op) heroTitle.style.opacity = op;
                 } else {
                     heroTitle.style.transform = 'translate3d(' + (y * 1.6).toFixed(1) + 'px, 0, 0)';
                     heroTitle.style.opacity = clamp(1 - y / (vh * 0.6), 0, 1).toFixed(3);
