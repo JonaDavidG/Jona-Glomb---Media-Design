@@ -70,7 +70,11 @@
     holder.style.width = size + 'px';
     holder.style.height = size + 'px';
 
+    // Ziel mit sichtbarer Scrollleiste messen, so wie die Navigation nach dem Intro steht
+    // (Fallback für Browser ohne scrollbar-gutter)
+    root.style.overflowY = 'scroll';
     var target = brandImg.getBoundingClientRect();
+    root.style.overflowY = '';
     var dx = target.left - startLeft;
     var dy = target.top - startTop;
     var k = target.width / size;

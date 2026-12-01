@@ -1120,6 +1120,13 @@ html.intro-pending {
     overflow: hidden;
 }
 
+/* Platz für die Scrollleiste immer freihalten: Während des Intros ist sie ausgeblendet.
+   Ohne reservierten Platz rutscht die zentrierte Navigation (ab ca. 1220 px Breite) beim
+   Einblenden der Scrollleiste um die halbe Leistenbreite nach links, und das Logo landet daneben. */
+html {
+    scrollbar-gutter: stable;
+}
+
 html.intro-pending .hero {
     background: transparent;
 }
