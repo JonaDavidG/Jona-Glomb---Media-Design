@@ -1,0 +1,7 @@
+# Pikecraft-Bilder nicht in der Google-Bildersuche und nicht als Vorschaubild im Suchergebnis
+User-agent: Googlebot-Image
+Disallow: /images/pikecraft-
+Disallow: /videos/pikecraft-
+
+User-agent: *
+Allow: /
